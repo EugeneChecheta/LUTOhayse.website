@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="icon" type="image/png" href="media/favicomatic/favicon.png" sizes="497x497" />
+  <title>LUTOhayse | Кровати</title>
+  <meta name="description" content="Закажите мебель в магазине LUTOhayse! У нас широкий ассортимент стильной и качественной мебели для вашего дома, а доступные цены приятно удивят. Обновите свой интерьер уже сегодня!">
+    <link rel="stylesheet" href="beds.css">
+</head>
+<body>
+  <header>
+<section class="main__header">
+    <div class="header__container">
+      <div class="menu__body">
+        <nav class="menu__body menu__body-main">
+            <ul class="menu__list">
+              <li class="menu__item site-logo">
+                <h1 class="logo">
+                  <a href="index.html" class="menu__link logo-link">LUTO<span class="logo-sub">hayse</span></a>
+                </h1>
+              </li>
+            </ul>
+          </nav>
+        <nav class="menu__body menu__body-user">
+          <ul class="menu__list">
+            <li class="menu__item">
+              <a href="https://t.me/LutoClientBot" class="menu__link">Telegram</a>
+            </li>
+            <li class="menu__item">
+              <a href="#" class="menu__link">+7(999)700-05-50</a>
+            </li>
+          </ul>
+        </nav>
+      </div>
+    </section>
+  </header>
+  
+  <div class="goods">
+  <h1 class="header">Кровати</h1>
+   <button id="toggleView" class="view-toggle">Показать все кровати</button>
+  <div id="all-products" class="slider-containers" style="display:none;"></div>
+  <div class="tabs" role="tablist">
+    <div class="tab active" role="tab" tabindex="0" aria-selected="true" data-tab="veltraum">Вельтраум</div>
+    <div class="tab" role="tab" tabindex="-1" aria-selected="false" data-tab="vert">Вэрт</div>
+    <div class="tab" role="tab" tabindex="-1" aria-selected="false" data-tab="tile">Тайль</div>
+    <div class="tab" role="tab" tabindex="-1" aria-selected="false" data-tab="tsart">Царт</div>
+  </div>
+
+  <!-- Вельтраум -->
+<div class="slider-wrapper active" id="veltraum" role="tabpanel">
+  <div class="slider-containers" tabindex="0">
+    <a href="ST06.html" class="slider-items" aria-label="Кровать Вельтраум ST06">
+      <img src="media/img/ST06_1.webp" alt="Кровать Вельтраум ST06" />
+      <div class="price">43 846 ₽</div>
+      <div class="product-name">
+        Кровать Вельтраум ST06
+      </div>
+    </a>
+</div>
+</div>
+
+<!-- Вэрт -->
+<div class="slider-wrapper" id="vert" role="tabpanel">
+  <div class="slider-containers" tabindex="0">
+    <a href="SV08.html" class="slider-items" aria-label="Кровать Вэрт SV08">
+      <img src="media/img/SV08_1.webp" alt="Кровать Вэрт SV08" />
+      <div class="price">51 900 ₽</div>
+      <div class="product-name">
+        Кровать Вэрт SV08
+      </div>
+    </a>
+</div>
+</div>
+
+<!-- Тайль -->
+<div class="slider-wrapper" id="tile" role="tabpanel">
+  <div class="slider-containers" tabindex="0">
+    <a href="SP08.html" class="slider-items" aria-label="Кровать Тайль SP08">
+      <img src="media/img/SP08_1.webp" alt="Кровать Тайль SP08" />
+      <div class="price">48 690 ₽</div>
+      <div class="product-name">
+        Кровать Тайль SP08
+      </div>
+    </a>
+</div>
+</div>
+
+<!-- Царт -->
+<div class="slider-wrapper" id="tsart" role="tabpanel">
+  <div class="slider-containers" tabindex="0">
+    <a href="SK08.html" class="slider-items" aria-label="Кровать Царт SK08">
+      <img src="media/img/SK08_1.webp" alt="Кровать Царт SK08" />
+      <div class="price">40 130 ₽</div>
+      <div class="product-name">
+        Кровать Царт SK08
+      </div>
+    </a>
+</div>
+</div>
+
+<script>
+// Переключение табов
+const tabs = document.querySelectorAll('.tab');
+const sliders = document.querySelectorAll('.slider-wrapper');
+
+// Функция для активации таба и слайдера
+function activateTab(tab) {
+  // Удаляем активность у всех табов
+  tabs.forEach(t => {
+    t.classList.remove('active');
+    t.setAttribute('aria-selected', 'false');
+    t.setAttribute('tabindex', '-1');
+  });
+  // Скрываем все слайдеры
+  sliders.forEach(slider => {
+    slider.classList.remove('active');
+    slider.setAttribute('aria-hidden', 'true');
+  });
+
+  // Активируем выбранный таб и слайдер
+  tab.classList.add('active');
+  tab.setAttribute('aria-selected', 'true');
+  tab.setAttribute('tabindex', '0');
+  const tabId = tab.dataset.tab;
+  const activeSlider = document.getElementById(tabId);
+  if (activeSlider) {  // Проверка на существование слайдера
+    activeSlider.classList.add('active');
+    activeSlider.setAttribute('aria-hidden', 'false');
+  }
+}
+
+// Обработчик кликов
+tabs.forEach(tab => {
+  tab.addEventListener('click', () => {
+    activateTab(tab);
+  });
+  // Поддержка клавиатуры (Enter или Space)
+  tab.addEventListener('keydown', (e) => {
+    if (e.key === 'Enter' || e.key === ' ') {
+      e.preventDefault();
+      activateTab(tab);
+    }
+  });
+});
+
+// Инициализация: фокус на активном табе
+const initialActiveTab = document.querySelector('.tab.active');
+if (initialActiveTab) {
+  initialActiveTab.setAttribute('tabindex', '0');
+}
+
+    // Функция для открытия модального окна "О нас"
+function openModal() {
+  document.getElementById('aboutModal').style.display = 'block';
+}
+
+// Функция для закрытия модального окна "О нас"
+function closeModal() {
+  document.getElementById('aboutModal').style.display = 'none';
+}
+
+// Функция для открытия модального окна "Контакты"
+function openContactsModal() {
+  document.getElementById('contactsModal').style.display = 'block';
+}
+
+// Функция для закрытия модального окна "Контакты"
+function closeContactsModal() {
+  document.getElementById('contactsModal').style.display = 'none';
+}
+
+// Закрытие при клике вне модального окна
+window.onclick = function(event) {
+  const aboutModal = document.getElementById('aboutModal');
+  const contactsModal = document.getElementById('contactsModal');
+  if (event.target === aboutModal) {
+    closeModal();
+  }
+  if (event.target === contactsModal) {
+    closeContactsModal();
+  }
+};
+
+// ---------------------------
+// Переключение "Все диваны / По моделям"
+// ---------------------------
+
+const toggleBtn = document.getElementById("toggleView");
+const allProductsBlock = document.getElementById("all-products");
+
+// Собираем все товары из всех моделей
+let allItems = [];
+document.querySelectorAll(".slider-items").forEach(item => {
+  allItems.push(item.cloneNode(true));
+});
+
+// По клику — переключаем режим
+let mode = "models"; // начальный режим
+
+toggleBtn.addEventListener("click", () => {
+  if (mode === "models") {
+    // --- Показать все диваны ---
+    mode = "all";
+
+    // Заполняем блок всеми диванами
+    allProductsBlock.innerHTML = "";
+    allItems.forEach(item => allProductsBlock.appendChild(item));
+
+    // Прячем вкладки и модельные блоки
+    document.querySelector(".tabs").style.display = "none";
+    document.querySelectorAll(".slider-wrapper").forEach(s => s.style.display = "none");
+
+    // Показываем общую сетку
+    allProductsBlock.style.display = "grid";
+
+    toggleBtn.textContent = "Расположить по моделям";
+
+  } else {
+    // --- Вернуть модели ---
+    mode = "models";
+
+    allProductsBlock.style.display = "none";
+
+    // Показываем вкладки и активную модель
+    document.querySelector(".tabs").style.display = "flex";
+    document.querySelectorAll(".slider-wrapper").forEach(s => {
+      if (s.id === document.querySelector(".tab.active").dataset.tab) {
+        s.style.display = "block";
+      }
+    });
+
+    toggleBtn.textContent = "Показать все диваны";
+  }
+});
+</script>
+
+  
+
+<footer>
+  <div class="footer-top">
+    <div class="footer-left">
+      <div class="logo">LUTO<span class="logo-sub">hayse</span></div>      
+      <div class="phone-label">Звонок по России бесплатный</div>
+      <div class="phone-number" type="phone-number">8 (999) 700-05-50</div>
+      <div class="social-icons">
+        <a href="https://t.me/LutoClientBot" class="telegram" aria-label="Telegram" title="Telegram" target="_blank" rel="noopener noreferrer">
+          <img src="media/svg/telegram.svg" class="tg-svg">
+        </a>
+      </div>
+    </div>
+
+    <nav class="footer-nav" aria-label="Основные разделы сайта">
+      <div class="footer-column">
+        <h4 id="aboutBtn" onclick="openModal()" style="cursor: pointer;">О нас</h4>
+
+        <div id="aboutModal" class="modal">
+          <div class="modal-content">
+            <span class="close" onclick="closeModal()">&times;</span>
+            <h2>Декларация о соответствии</h2>
+            <p>Регистрационный номер декларации о соответствии: ЕАЭС N RU Д-RU.PA08.B.13389/25<br>
+            Дата регистрации декларации о соответствии: 11.09.2025</p>
+            <!-- Добавьте больше контента по желанию -->
+          </div>
+        </div>  
+        <ul>
+          <li><a href="javascript:void(0);" onclick="openContactsModal()" style="cursor: pointer;">Контакты</a></li>
+
+          <li><a href="#">Поставщикам</a></li>
+        </ul>
+
+        <!-- Модальное окно для Контактов -->
+      <div id="contactsModal" class="modal">
+          <div class="modal-content">
+            <span class="close" onclick="closeContactsModal()">&times;</span>
+            <h2>Контакты</h2>
+            <p>Телефон: +7 (999) 700-05-50<br>
+            Email: luto.house@mail.ru<br></p>
+            <!-- Добавьте больше контактной информации по желанию -->
+          </div>
+        </div>
+
+      </div>
+      <div class="footer-column">
+        <h4>Покупки</h4>
+        <ul>
+          <li><a href="#">Доставка</a></li>
+          <li><a href="#">Гарантия возврата</a></li>
+        </ul>
+      </div>
+      <div class="footer-column">
+        <h4>Сотрудничество</h4>
+        <ul>
+          <li><a href="#">Комплектация объектов</a></li>
+          <li><a href="#">Дизайнерам</a></li>
+        </ul>
+      </div>
+    </nav>
+  </div>
+
+  <div class="footer-bottom">
+    <div class="copyright">© Интернет магазин LUTOhayse мебель от производителя</div>
+  </div>
+</footer>
+</body>
+</html>

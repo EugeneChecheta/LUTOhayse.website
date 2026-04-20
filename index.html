@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="icon" type="image/png" href="media/favicomatic/favicon.png" sizes="497x497" />
+  <title>LUTOhayse — стильная мебель для вашего интерьера</title>
+  <meta name="description" content="Закажите мебель в магазине LUTOhayse! У нас широкий ассортимент стильной и качественной мебели для вашего дома, а доступные цены приятно удивят. Обновите свой интерьер уже сегодня!">
+    <link rel="stylesheet" href="index.css">
+</head>
+<body>
+  <header>
+<section class="main__header">
+    <div class="header__container">
+      <div class="menu__body">
+        <nav class="menu__body menu__body-main">
+            <ul class="menu__list">
+              <li class="menu__item site-logo">
+                <h1 class="logo">
+                  <a href="index.html" class="menu__link logo-link">LUTO<span class="logo-sub">hayse</span></a>
+                </h1>
+              </li>
+            </ul>
+        </nav>
+        <nav class="menu__body menu__body-user">
+          <ul class="menu__list">
+            <li class="menu__item">
+              <a href="https://t.me/LutoClientBot" class="menu__link">Telegram</a>
+            </li>
+            <li class="menu__item">
+              <a href="#" class="menu__link">+7(999)700-05-50</a>
+            </li>
+          </ul>
+        </nav>
+      </div>
+    </section>
+  </header>
+
+  <section class="carousel">
+    <div class="slide">
+      <img src="media/img/com_14.webp" alt="Promo 1">
+    </div>
+    <div class="slide">
+      <img src="media/img/com_24.webp" alt="Promo 2">
+    </div>
+    <div class="slide">
+      <img src="media/img/com_29.webp" alt="Promo 3">
+    </div>
+    <div class="slide">
+      <img src="media/img/priv_4.webp" alt="Promo 4">
+    </div>
+    <div class="slide">
+      <img src="media/img/priv_101.webp" alt="Promo 5">
+    </div>
+    <div class="slide">
+      <img src="media/img/priv_103.webp" alt="Promo 6">
+    </div>
+    <div class="slide">
+      <img src="media/img/com_56.webp" alt="Promo 7">
+    </div>
+    <div class="carousel-controls">
+      <button id="prev">❮</button>
+      <button id="next">❯</button>
+    </div>
+  </section>
+
+  <div class="slider-container">
+  <a href="sofas.html" class="slider-item" aria-label="Диваны">
+    <img src="media/img/slider_sofa.png" alt="Диваны" aria-hidden="true">
+    <span>Диваны</span>
+  </a>
+  <a href="armchairs.html" class="slider-item" aria-label="Кресла и пуфы">
+    <img src="media/img/slider_armchair.png" alt="Кресла и пуфы" aria-hidden="true">
+    <span>Кресла и пуфы</span>
+  </a>
+  <a href="beds.html" class="slider-item" aria-label="Кресла и пуфы">
+    <img src="media/img/slider_bed.png" alt="Кресла и пуфы" aria-hidden="true">
+    <span>Кровати</span>
+  </a>
+  <a href="materials.html" class="slider-item" aria-label="Материалы">
+    <img src="media/img/slider_materials.jpg" alt="Материалы" aria-hidden="true">
+    <span>О материалах</span>
+  </a>
+</div>
+
+
+<script>
+    const slides = document.querySelectorAll('.carousel .slide');
+    let index = 0;
+
+    function showSlide(i) {
+  slides.forEach((slide) => {
+    slide.style.transform = `translateX(${-i * 50}%)`;
+  });
+}
+
+    function autoSlide() {
+      index = (index + 1) % slides.length;
+      showSlide(index);
+    }
+
+    let slideInterval = setInterval(autoSlide, 3000);
+    showSlide(index);
+
+    document.getElementById('next').addEventListener('click', () => {
+      clearInterval(slideInterval);
+      index = (index + 1) % slides.length;
+      showSlide(index);
+      slideInterval = setInterval(autoSlide, 3000);
+    });
+
+    document.getElementById('prev').addEventListener('click', () => {
+      clearInterval(slideInterval);
+      index = (index - 1 + slides.length) % slides.length;
+      showSlide(index);
+      slideInterval = setInterval(autoSlide, 3000);
+    });
+
+    const catalogBtn = document.querySelector('.catalog .dropdown');
+    const catalogMenu = document.querySelector('.catalog-menu');
+
+    catalogBtn.addEventListener('click', () => {
+      catalogMenu.classList.toggle('active');
+    });
+
+    document.addEventListener('click', (e) => {
+      if (!e.target.closest('.catalog')) {
+        catalogMenu.classList.remove('active');
+      }
+    });
+
+    // Функция для открытия модального окна "О нас"
+function openModal() {
+  document.getElementById('aboutModal').style.display = 'block';
+}
+
+// Функция для закрытия модального окна "О нас"
+function closeModal() {
+  document.getElementById('aboutModal').style.display = 'none';
+}
+
+// Функция для открытия модального окна "Контакты"
+function openContactsModal() {
+  document.getElementById('contactsModal').style.display = 'block';
+}
+
+// Функция для закрытия модального окна "Контакты"
+function closeContactsModal() {
+  document.getElementById('contactsModal').style.display = 'none';
+}
+
+// Закрытие при клике вне модального окна
+window.onclick = function(event) {
+  const aboutModal = document.getElementById('aboutModal');
+  const contactsModal = document.getElementById('contactsModal');
+  if (event.target === aboutModal) {
+    closeModal();
+  }
+  if (event.target === contactsModal) {
+    closeContactsModal();
+  }
+};
+  </script>
+
+
+<section class="blog-posts">
+  <div class="text-block">
+    <h2>Специальные работы</h2>
+  </div>
+  <div class="posts-container">
+    <!-- Первая статья -->
+    <a href="commercial.html" class="post-card">
+      <div class="post-image">
+        <img src="media/img/com_3.webp" alt="Что значит быть дизайнером интерьера">
+      </div>
+      <div class="post-content">
+        <h3 class="post-title">Коммерческие проекты: создаём пространства, которые работают</h3>
+        <p class="post-excerpt">Мы проектируем и производим мягкую мебель на заказ для коммерческих помещений: от стильных ресепшен и рабочих кабинетов до функциональных зон для переговоров и отдыха. Каждый проект — это баланс между эргономикой, корпоративным стилем и долговечностью. Мы помогаем бизнесу выглядеть уверенно и работать эффективно.</p>
+        <span class="read-more">Наши проекты</span>
+      </div>
+    </a>
+    
+    <!-- Вторая статья -->
+    <a href="private.html" class="post-card">
+      <div class="post-image">
+        <img src="media/img/priv_63.webp" alt="10 советов по ремонту дома">
+      </div>
+      <div class="post-content">
+        <h3 class="post-title">Частные проекты: воплощаем личность в интерьере</h3>
+        <p class="post-excerpt">Создаём индивидуальную мебель для частных интерьеров, которая становится не просто частью пространства, а продолжением вашего стиля и характера. Кухни, гардеробные, детские — мы проектируем и производим с учётом ваших привычек, увлечений и потребностей. Чтобы дом стал не только красивым, но и по-настоящему вашим.</p>
+        <span class="read-more">Наши проекты</span>
+      </div>
+    </a>
+
+    <!-- Третья статья -->
+    <a href="https://t.me/LutoClientBot" class="post-card">
+      <div class="post-image">
+        <img src="media/img/bot.webp" alt="10 советов по ремонту дома">
+      </div>
+      <div class="post-content">
+        <h3 class="post-title">Собственный диван: создайте свой диван в конструкторе</h3>
+        <p class="post-excerpt">В Telegram‑боте нашего магазина вы можете самостоятельно сконструировать модульный диван: зайдите в бот, нажмите «Сконструировать диван» и настройте модель под свои предпочтения — выберите конфигурацию и материалы, чтобы получить мебель, идеально вписывающуюся в ваше пространство и отвечающую вашим потребностям.</p>
+        <span class="read-more">Перейти в Telegram‑бот</span>
+      </div>
+    </a>
+  </div>
+</section>
+
+
+<section class="about">
+  <div class="about-container">
+    
+    <h1>Мебельная фабрика LUTOhayse</h1>
+
+    <p>
+      <strong>LUTOhayse</strong> — это бренд с современным взглядом и десятилетним опытом. 
+      Мы официально основаны в 2025 году, но фактически создаем качественную мягкую мебель уже более 10 лет.
+    </p>
+
+    <h2>Наша специализация</h2>
+    <p>
+      Мы специализируемся на производстве мягкой мебели по индивидуальным дизайн-проектам. 
+      Наша цель — реализовать даже самые сложные идеи, где требуются нестандартный стиль, 
+      персональные размеры и выверенная эргономика.
+    </p>
+
+    <p>
+      В результате наши заказчики получают идеально подходящие им диваны, кровати и кресла, 
+      изготовленные из премиальных материалов с соблюдением всех технологических норм.
+    </p>
+
+    <h2>Открытость и доверие</h2>
+    <p>
+      Фабрика LUTO — это открытое производство. Мы всегда рады видеть клиентов у себя в гостях 
+      или организовать дистанционную связь.
+    </p>
+
+    <p>
+      <strong>Фото и видеоотчеты:</strong> мы согласуем этапы производства онлайн, чтобы вы были уверены в результате.
+    </p>
+
+    <p>
+      <strong>Прозрачность материалов:</strong> мы используем только сертифицированные материалы. 
+      Для нас важно, чтобы цена и описание мебели полностью соответствовали действительности, без скрытых нюансов и спекуляций.
+    </p>
+
+    <h2>Диваны под спецзаказ</h2>
+    <p>
+      Создайте диван, который идеально впишется в ваш интерьер — мы делаем мебель под индивидуальный заказ, учитывая все ваши пожелания: от точных габаритов и формы до выбора ткани, кожи, цвета и фурнитуры. Независимо от стиля — будь то минимализм, скандинавский, лофт или классика — мы превратим вашу идею в функциональную и эстетичную реальность.
+    </p>
+
+    <p>
+      Наши диваны идеально подходят для дома, офиса, гостиниц или дизайнерских проектов, сочетая комфорт, долговечность и уникальный дизайн. Закажите эксклюзивный диван, который будет не просто мебелью, а отражением вашего вкуса и образа жизни.
+    </p>
+
+    <h2>Направление «Стандарт»</h2>
+    <p>
+      С 2025 года мы запустили новое направление — линейку готовых решений <strong>«Стандарт»</strong>.
+    </p>
+
+    <p>
+      Это позиции с четко сформированной ценой и ускоренным сроком изготовления. 
+      Благодаря отработанным процессам, нам удалось сделать качественную мебель доступнее.
+    </p>
+
+    <p>
+      Это идеальный выбор для тех, кому нужно быстро и бюджетно обустроить как личное жилье, 
+      так и коммерческий объект.
+    </p>
+
+    <p class="about-end">
+      Всегда с вами, команда <strong>LUTO</strong>!
+    </p>
+
+  </div>
+</section>
+
+<section id="custom-sofas" class="custom-section">
+  <div class="container custom-grid">
+
+    <!-- Преимущества -->
+    <div class="advantages">
+      <h2 class="subsection-title">Почему выбрать нас?</h2>
+
+      <div class="advantages-list">
+
+        <div class="adv-card">
+          <div class="adv-icon"><img src="media/svg/design.svg" alt="Дизайн"></div>
+          <p>Индивидуальный дизайн от наших экспертов — бесплатная консультация.</p>
+        </div>
+
+        <div class="adv-card">
+          <div class="adv-icon"><img src="media/svg/materials.svg" alt="Материалы"></div>
+          <p>Качественные материалы: натуральная кожа, ткань, дерево.</p>
+        </div>
+
+        <div class="adv-card">
+          <div class="adv-icon"><img src="media/svg/warranty.svg" alt="Гарантия"></div>
+          <p>Гарантия на изделие до 5 лет, сроки изготовления от 4 недель.</p>
+        </div>
+
+        <div class="adv-card">
+          <div class="adv-icon"><img src="media/svg/delivery.svg" alt="Доставка"></div>
+          <p>Доставка и сборка на месте.</p>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- FAQ -->
+    <div class="faq">
+      <h2 class="subsection-title">Частые вопросы</h2>
+
+      <div class="faq-list">
+
+        <details class="faq-item">
+          <summary>Сколько стоит кастомный диван?</summary>
+          <p>Цена зависит от сложности и материалов: от 50 000 руб. Мы рассчитаем стоимость после консультации.</p>
+        </details>
+
+        <details class="faq-item">
+          <summary>Какие сроки изготовления?</summary>
+          <p>От 3 до 8 недель в зависимости от дизайна.</p>
+        </details>
+
+        <details class="faq-item">
+          <summary>Можно ли выбрать свои материалы?</summary>
+          <p>Да, вы можете выбрать ткани и кожу из нашего каталога или предоставить свои образцы.</p>
+        </details>
+
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<footer>
+  <div class="footer-top">
+    <div class="footer-left">
+      <div class="logo">LUTO<span class="logo-sub">hayse</span></div>
+      <div class="phone-label">Звонок по России бесплатный</div>
+      <div class="phone-number" type="phone-number">8 (999) 700-05-50</div>
+      <div class="social-icons">
+        <a href="https://t.me/LutoClientBot" class="telegram" aria-label="Telegram" title="Telegram" target="_blank" rel="noopener noreferrer">
+          <img src="media/svg/telegram.svg" class="tg-svg">
+        </a>
+      </div>
+    </div>
+
+    <nav class="footer-nav" aria-label="Основные разделы сайта">
+      <div class="footer-column">
+        <h4 id="aboutBtn" onclick="openModal()" style="cursor: pointer;">О нас</h4>
+
+        <div id="aboutModal" class="modal">
+          <div class="modal-content">
+            <span class="close" onclick="closeModal()">&times;</span>
+            <h2>Декларация о соответствии</h2>
+            <p>Регистрационный номер декларации о соответствии: ЕАЭС N RU Д-RU.PA08.B.13389/25<br>
+            Дата регистрации декларации о соответствии: 11.09.2025</p>
+            <!-- Добавьте больше контента по желанию -->
+          </div>
+        </div>  
+        <ul>
+          <li><a href="javascript:void(0);" onclick="openContactsModal()" style="cursor: pointer;">Контакты</a></li>
+
+          <li><a href="#">Поставщикам</a></li>
+        </ul>
+
+        <!-- Модальное окно для Контактов -->
+      <div id="contactsModal" class="modal">
+          <div class="modal-content">
+            <span class="close" onclick="closeContactsModal()">&times;</span>
+            <h2>Контакты</h2>
+            <p>Телефон: +7 (999) 700-05-50<br>
+            Email: luto.house@mail.ru<br></p>
+            <!-- Добавьте больше контактной информации по желанию -->
+          </div>
+        </div>
+      </div>
+      <div class="footer-column">
+        <h4>Покупки</h4>
+        <ul>
+          <li><a href="#">Доставка</a></li>
+          <li><a href="#">Гарантия возврата</a></li>
+        </ul>
+      </div>
+      <div class="footer-column">
+        <h4>Сотрудничество</h4>
+        <ul>
+          <li><a href="#">Комплектация объектов</a></li>
+          <li><a href="#">Дизайнерам</a></li>
+        </ul>
+      </div>
+    </nav>
+  </div>
+
+  <div class="footer-bottom">
+    <div class="copyright">© Интернет магазин LUTOhayse мебель от производителя</div>
+  </div>
+</footer>
+</body>
+</html>
